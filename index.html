@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Tuidui Player</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}</style>
+</head>
+<body>
+<script>
+  const [id, start] = location.hash.slice(1).split(',');
+  if (/^[\w-]{11}$/.test(id) && parent !== window) {
+    const video = document.createElement('iframe');
+    video.allow = 'autoplay; encrypted-media';
+    video.src = `https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&autoplay=1&controls=0&rel=0&playsinline=1&start=${parseInt(start, 10) || 0}`;
+    addEventListener('message', event => {
+      if (event.source === video.contentWindow) parent.postMessage(event.data, '*');
+      else if (event.source === parent) video.contentWindow.postMessage(event.data, '*');
+    });
+    document.body.append(video);
+  }
+</script>
+</body>
+</html>
